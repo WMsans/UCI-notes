@@ -3,6 +3,7 @@ from __future__ import annotations
 import pygame
 
 from game_scene import GameScene
+from input_manager import InputManager
 from render_pipeline import RenderPipeline
 
 
@@ -32,6 +33,11 @@ class ColumnsApp:
 
         self.scene.resize(*self.screen.get_size())
 
+        self.input = InputManager()
+        self.input.bind(pygame.K_LEFT, lambda: self.scene.move(-1))
+        self.input.bind(pygame.K_RIGHT, lambda: self.scene.move(1))
+        self.input.bind(pygame.K_SPACE, self.scene.rotate)
+
         self.tick_timer = 0.0
         self.running = True
 
@@ -60,13 +66,8 @@ class ColumnsApp:
             elif event.type == pygame.VIDEORESIZE:
                 self.screen = pygame.display.get_surface()
                 self.scene.resize(*self.screen.get_size())
-            elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_LEFT:
-                    self.scene.move(-1)
-                elif event.key == pygame.K_RIGHT:
-                    self.scene.move(1)
-                elif event.key == pygame.K_SPACE:
-                    self.scene.rotate()
+            else:
+                self.input.handle_event(event)
 
 
 def main() -> None:
