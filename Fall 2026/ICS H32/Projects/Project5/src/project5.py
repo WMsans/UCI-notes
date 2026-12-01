@@ -58,8 +58,8 @@ class ColumnsApp:
             if event.type == pygame.QUIT:
                 self.running = False
             elif event.type == pygame.VIDEORESIZE:
-                self.screen = pygame.display.set_mode((event.w, event.h), pygame.RESIZABLE)
-                self.scene.resize(event.w, event.h)
+                self.screen = pygame.display.get_surface()
+                self.scene.resize(*self.screen.get_size())
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_LEFT:
                     self.scene.move(-1)
