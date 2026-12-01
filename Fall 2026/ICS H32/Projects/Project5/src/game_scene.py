@@ -10,7 +10,7 @@ from hud import Hud
 from hud_renderer import HudRenderer
 from scene import Scene
 from sprite_renderer import SpriteRenderer
-from tween import Tween, scale_burst
+from tween import scale_burst
 
 
 ROWS = 13
@@ -34,7 +34,7 @@ class GameScene(Scene):
         self.hud = Hud()
         self.score = 0
         self.random = random.Random()
-        self.tween = Tween(scale_burst(self.set_pop))
+        scale_burst(self.set_pop)
 
     def build(self) -> None:
         self.spawn(self.board)
@@ -61,10 +61,10 @@ class GameScene(Scene):
         except ColumnsError:
             return
 
+        self.faller.enter()
         self.board.refresh()
 
     def update(self, seconds: float) -> None:
-        self.tween.update(seconds)
         super().update(seconds)
 
     def set_pop(self, pop: float) -> None:

@@ -7,6 +7,7 @@ from game_object import GameObject
 from game_scene import GameScene
 from sprite import Sprite
 from transform import Transform
+from tween import SLIDE_TIME
 
 
 class TransformTests(unittest.TestCase):
@@ -89,6 +90,25 @@ class SceneTests(unittest.TestCase):
         self.scene.rotate()
 
         self.assertEqual(len(faller_cells(self.scene.game)), len(before))
+
+    def test_faller_eases_down_a_cell_instead_of_snapping(self):
+        self.scene.update(SLIDE_TIME)       # let the faller finish easing in
+        start = self.scene.faller.transform.position
+
+        self.scene.tick()
+        row, col = max(faller_cells(self.scene.game))
+        slot = self.scene.board.cell_center(row - 1, col)
+        self.scene.update(1 / 60)           # one frame of the slide
+
+        y = self.scene.faller.transform.position[1]
+        self.assertGreater(y, start[1])
+        self.assertLess(y, slot[1])
+
+        self.scene.update(SLIDE_TIME)
+
+        x, y = self.scene.faller.transform.position
+        self.assertAlmostEqual(x, slot[0])
+        self.assertAlmostEqual(y, slot[1])
 
     def test_board_image_covers_the_whole_field(self):
         rows = self.scene.board.pixels()

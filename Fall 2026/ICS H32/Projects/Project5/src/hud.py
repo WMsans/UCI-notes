@@ -3,7 +3,7 @@ from __future__ import annotations
 from art import BLACK, BLUSH, PERIWINKLE, ROSE, WHITE, Color
 from game_object import GameObject
 from hud_text import HudText
-from tween import Tween, scale_burst
+from tween import scale_burst
 
 
 PANEL_DITHER = 3    # pixels in 16 that show the panel's speckle colour
@@ -26,13 +26,10 @@ class Hud(GameObject):
         self.panel_color: Color = BLACK
         self.panel_speckle: Color = PERIWINKLE
         self.panel_dither = PANEL_DITHER
-        self.tween = Tween(scale_burst(self.set_scale))
+        scale_burst(self.set_scale)
 
     def __getitem__(self, name: str) -> HudText:
         return self.elements[name]
-
-    def update(self, seconds: float) -> None:
-        self.tween.update(seconds)
 
     def set_text(self, name: str, text: str) -> None:
         self.elements[name].text = text

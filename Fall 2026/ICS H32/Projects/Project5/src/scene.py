@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import tween
+
 from game_object import GameObject
 from renderer import Renderer
 
@@ -37,6 +39,8 @@ class Scene:
     def update(self, seconds: float) -> None:
         for game_object in self.objects:
             game_object.update_tree(seconds)
+
+        tween.update(seconds)
 
     def tick(self) -> None:
         """One step of game time"""
