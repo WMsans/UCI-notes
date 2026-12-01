@@ -5,6 +5,7 @@ from columns import COLORS, FROZEN
 from faller import faller_cells
 from game_object import GameObject
 from game_scene import GameScene
+from render_pipeline import RenderPipeline
 from sprite import Sprite
 from transform import Transform
 from tween import SLIDE_TIME
@@ -67,7 +68,7 @@ class GameObjectTests(unittest.TestCase):
 
 class SceneTests(unittest.TestCase):
     def setUp(self):
-        self.scene = GameScene()
+        self.scene = GameScene(RenderPipeline())
         self.scene.start()
         self.scene.resize(640, 960)
 

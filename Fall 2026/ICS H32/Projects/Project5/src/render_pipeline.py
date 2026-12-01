@@ -5,14 +5,13 @@ from renderer import Renderer
 
 
 class RenderPipeline:
-    """The renderers that make up a frame, drawn in the order they were added."""
-
     def __init__(self, background: Color = BACKGROUND):
         self.renderers: list[Renderer] = []
         self.background = background
 
     def add(self, renderer: Renderer) -> Renderer:
         self.renderers.append(renderer)
+        self.renderers.sort(key=lambda added: added.layer)     # stable, so layer 0 keeps its order
         return renderer
 
     def render(self, surface: pygame.Surface) -> pygame.Surface:

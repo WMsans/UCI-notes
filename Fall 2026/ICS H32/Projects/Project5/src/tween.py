@@ -1,21 +1,19 @@
 from collections.abc import Callable, Generator
 
 
-BURST_PERIOD = 0.5      # seconds between scale bursts
-BURST_AMOUNT = 0.06     # how much bigger each part gets
-BURST_SETTLE = 0.25     # seconds the pop takes to ease back to 1
+BURST_PERIOD = 0.5     
+BURST_AMOUNT = 0.06    
+BURST_SETTLE = 0.25    
 
-SLIDE_TIME = 0.15       # seconds a part takes to slide one cell
-SLIDE_LEAN = 1.70158    # how far past the slot a slide leans before settling
+SLIDE_TIME = 0.15      
+SLIDE_LEAN = 1.70158   
 
 
 def ease_out_cubic(progress: float) -> float:
-    """Snap at the start, slow at the end."""
     return 1.0 - (1.0 - progress) ** 3
 
 
 def ease_out_back(progress: float) -> float:
-    """Snap at the start, overshoot, then settle back onto the target."""
     return 1.0 + (SLIDE_LEAN + 1.0) * (progress - 1.0) ** 3 + SLIDE_LEAN * (progress - 1.0) ** 2
 
 
@@ -23,7 +21,6 @@ _playing: dict[object, Generator[None, float, None]] = {}
 
 
 def update(seconds: float) -> None:
-    """Advance every tween that is playing. Call this once a frame."""
     for key, tween in list(_playing.items()):
         try:
             tween.send(seconds)
@@ -34,19 +31,16 @@ def update(seconds: float) -> None:
 
 def slide_to(transform, target: tuple[float, float],
              duration: float = SLIDE_TIME) -> None:
-    """Ease a transform's position to `target`, taking over from any slide already on it."""
     _start(transform, _slide(transform, target, duration))
 
 
 def is_sliding(transform) -> bool:
-    """Whether a slide is still moving this transform."""
     return transform in _playing
 
 
 def scale_burst(set_scale: Callable[[float], None], period: float = BURST_PERIOD,
                 amount: float = BURST_AMOUNT,
                 settle: float = BURST_SETTLE) -> None:
-    """Pop every scale up by `amount`, then ease it back, every `period` seconds, forever."""
     _start(set_scale, _burst(set_scale, period, amount, settle))
 
 

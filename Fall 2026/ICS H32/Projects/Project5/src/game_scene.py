@@ -6,6 +6,7 @@ from columns import COLORS, EMPTY, FROZEN, MATCHED, ColumnsError, ColumnsGame
 from faller import Faller, faller_cells
 from hud import Hud
 from hud_renderer import HudRenderer
+from render_pipeline import RenderPipeline
 from scene import Scene
 from sprite_renderer import SpriteRenderer
 from tween import scale_burst
@@ -16,16 +17,15 @@ COLUMNS = 6
 
 JEWEL_LETTERS = sorted(COLORS)
 
-PANEL_WIDTH = (150, 220)    # narrowest and widest the HUD panel gets
-FOOTER_HEIGHT = 56          # room under the board for the key hints
+PANEL_WIDTH = (150, 220)
+FOOTER_HEIGHT = 56
 PADDING = 14
 
 
 class GameScene(Scene):
-    """Columns, played one grid cell at a time."""
-
-    def __init__(self):
+    def __init__(self, pipeline: RenderPipeline):
         super().__init__('Columns')
+        self.pipeline = pipeline
         self.game = ColumnsGame(ROWS, COLUMNS)
         self.board = Board(self.game)
         self.faller = Faller(self.game, self.board)
@@ -40,13 +40,13 @@ class GameScene(Scene):
         self.spawn(self.hud)
 
         for jewel in self.faller.jewels:
-            self.add_renderer(SpriteRenderer(jewel))
+            self.pipeline.add(SpriteRenderer(jewel))
 
-        self.add_renderer(HudRenderer(self.hud))
+        self.pipeline.add(HudRenderer(self.hud))
 
         for cells in self.board.cells:
             for cell in cells:
-                self.add_renderer(SpriteRenderer(cell))
+                self.pipeline.add(SpriteRenderer(cell))
 
         self.create_faller()
 

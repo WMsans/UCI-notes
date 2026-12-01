@@ -7,7 +7,6 @@ from renderer import Renderer
 
 def _dither_surface(size: tuple[int, int], back: Color, speckle: Color,
                     level: int) -> pygame.Surface:
-    """A `size` surface of `speckle` pixels over `back` in a 4x4 Bayer pattern."""
     tile = pygame.Surface((4, 4))
     tile.fill(back)
 
@@ -27,7 +26,7 @@ def _dither_surface(size: tuple[int, int], back: Color, speckle: Color,
 
 
 def _scaled(image: pygame.Surface, scale: float) -> pygame.Surface:
-    """`image` grown by `scale`, or the same image when there is nothing to grow."""
+    """`image` grown by `scale`."""
     if scale == 1.0:
         return image
 
@@ -55,7 +54,7 @@ class HudRenderer(Renderer):
         return font
 
     def panel_image(self) -> pygame.Surface | None:
-        """The dithered panel, built again only when its look or size changes."""
+        """The dithered panel."""
         hud = self.target
 
         if hud.panel is None or hud.panel[2] <= 0 or hud.panel[3] <= 0:
@@ -65,7 +64,7 @@ class HudRenderer(Renderer):
 
         if key != self._panel_key:
             self._panel_key = key
-            self._panel_image = _dither_surface(hud.panel[2:], hud.panel_color,
+            self._panel_image = _dither_surface(hud.panel[2:], hud.panel_speckle,
                                                 hud.panel_speckle,
                                                 hud.panel_dither)
 
@@ -85,7 +84,7 @@ class HudRenderer(Renderer):
             if not element.visible or not element.text:
                 continue
 
-            # No antialiasing: the text may only ever use palette colours.
+            # No antialiasing
             image = self.font(element.size).render(element.text, False, element.color)
             image = _scaled(image, element.scale)
             rect = image.get_rect()

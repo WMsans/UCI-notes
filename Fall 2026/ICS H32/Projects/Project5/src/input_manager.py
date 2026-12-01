@@ -7,8 +7,6 @@ Action = Callable[[], None]
 
 
 class InputManager:
-    """Translates pygame input events into callbacks and key state."""
-
     def __init__(self):
         self._key_down_bindings: dict[int, list[Action]] = {}
         self._key_up_bindings: dict[int, list[Action]] = {}
@@ -23,7 +21,7 @@ class InputManager:
         self._key_up_bindings.setdefault(key, []).append(action)
 
     def unbind(self, key: int, action: Action | None = None) -> None:
-        """Remove a binding for `key`, or all of its bindings when `action` is None."""
+        """Remove a binding for `key`."""
         if action is None:
             self._key_down_bindings.pop(key, None)
             self._key_up_bindings.pop(key, None)

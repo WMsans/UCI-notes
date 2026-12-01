@@ -4,7 +4,7 @@ from hud_text import HudText
 from tween import scale_burst
 
 
-PANEL_DITHER = 3    # pixels in 16 that show the panel's speckle colour
+PANEL_DITHER = 3
 
 
 class Hud(GameObject):

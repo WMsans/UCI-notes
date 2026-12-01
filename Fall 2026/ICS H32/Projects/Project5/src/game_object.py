@@ -2,7 +2,7 @@ from transform import Transform
 
 
 class GameObject:
-    """Something in a scene, with a transform and lifecycle hooks to override."""
+    """Everything in scene."""
 
     def __init__(self, name: str = 'GameObject', layer: int = 0):
         self.name = name

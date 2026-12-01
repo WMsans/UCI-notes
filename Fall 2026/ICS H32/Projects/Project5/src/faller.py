@@ -6,7 +6,7 @@ from jewel import Jewel
 from tween import is_sliding, slide_to, stop
 
 
-FLASH_PERIOD = 0.1      # seconds lit, then dark, while the faller sits landed
+FLASH_PERIOD = 0.1
 
 
 def faller_cells(game) -> dict[tuple[int, int], tuple[str, str]]:

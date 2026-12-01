@@ -6,7 +6,7 @@ from render_pipeline import RenderPipeline
 
 
 WINDOW_TITLE = 'Columns'
-WINDOW_SIZE = (600, 860)
+WINDOW_SIZE = (1920, 1080)
 FRAMES_PER_SECOND = 60
 SECONDS_PER_TICK = 1.0
 
@@ -21,13 +21,9 @@ class ColumnsApp:
         self.screen = pygame.display.set_mode(WINDOW_SIZE, pygame.RESIZABLE)
         self.clock = pygame.time.Clock()
 
-        self.scene = GameScene()
-        self.scene.start()
-
         self.pipeline = RenderPipeline()
-
-        for renderer in self.scene.renderers:
-            self.pipeline.add(renderer)
+        self.scene = GameScene(self.pipeline)
+        self.scene.start()
 
         self.scene.resize(*self.screen.get_size())
 
