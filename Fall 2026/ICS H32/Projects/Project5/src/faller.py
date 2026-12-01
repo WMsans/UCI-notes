@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from art import ART_SIZE
 from board import Board
 from columns import FALLER, LANDED

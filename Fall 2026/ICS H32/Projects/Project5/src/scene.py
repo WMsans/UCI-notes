@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 import tween
 
 from game_object import GameObject

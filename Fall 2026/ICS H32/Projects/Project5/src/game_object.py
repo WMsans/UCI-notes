@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from transform import Transform
 
 
@@ -26,12 +24,12 @@ class GameObject:
     def on_disable(self) -> None:
         """Called when the object becomes inactive."""
 
-    def add_child(self, child: GameObject) -> GameObject:
+    def add_child(self, child: 'GameObject') -> 'GameObject':
         child.transform.set_parent(self.transform)
         return child
 
     @property
-    def children(self) -> list[GameObject]:
+    def children(self) -> list['GameObject']:
         return [transform.owner for transform in self.transform.children
                 if transform.owner is not None]
 

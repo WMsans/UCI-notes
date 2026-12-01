@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from art import BLACK, BLUSH, PERIWINKLE, ROSE, WHITE, Color
 from game_object import GameObject
 from hud_text import HudText

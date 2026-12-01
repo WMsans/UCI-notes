@@ -1,12 +1,9 @@
-from __future__ import annotations
-
-
 class Transform:
     """A local transform whose children inherit its world position and scale."""
 
     def __init__(self, position: tuple[float, float] = (0.0, 0.0), rotation: float = 0.0,
                  scale: tuple[float, float] = (1.0, 1.0),
-                 parent: Transform | None = None):
+                 parent: 'Transform | None' = None):
         self.position = position
         self.rotation = rotation
         self.scale = scale
@@ -17,7 +14,7 @@ class Transform:
         if parent is not None:
             self.set_parent(parent)
 
-    def set_parent(self, parent: Transform | None) -> None:
+    def set_parent(self, parent: 'Transform | None') -> None:
         if self.parent is not None:
             self.parent.children.remove(self)
 

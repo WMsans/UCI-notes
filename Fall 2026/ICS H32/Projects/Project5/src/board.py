@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from art import ART_SIZE, dot_pixels, jewel_pixels
 from columns import EMPTY, FALLER, LANDED, MATCHED
 from game_object import GameObject

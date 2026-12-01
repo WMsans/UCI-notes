@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from art import jewel_pixels
 from sprite import Sprite
 
