@@ -10,6 +10,7 @@ from hud import Hud
 from hud_renderer import HudRenderer
 from scene import Scene
 from sprite_renderer import SpriteRenderer
+from tween import Tween, scale_burst
 
 
 ROWS = 13
@@ -33,18 +34,21 @@ class GameScene(Scene):
         self.hud = Hud()
         self.score = 0
         self.random = random.Random()
+        self.tween = Tween(scale_burst(self.set_pop))
 
     def build(self) -> None:
         self.spawn(self.board)
         self.spawn(self.faller)
         self.spawn(self.hud)
 
-        self.add_renderer(SpriteRenderer(self.board))
-
         for jewel in self.faller.jewels:
             self.add_renderer(SpriteRenderer(jewel))
 
         self.add_renderer(HudRenderer(self.hud))
+
+        for cells in self.board.cells:
+            for cell in cells:
+                self.add_renderer(SpriteRenderer(cell))
 
         self.create_faller()
 
@@ -58,6 +62,19 @@ class GameScene(Scene):
             return
 
         self.board.refresh()
+
+    def update(self, seconds: float) -> None:
+        self.tween.update(seconds)
+        super().update(seconds)
+
+    def set_pop(self, pop: float) -> None:
+        """Scale every cell and jewel about its own centre."""
+        for cells in self.board.cells:
+            for cell in cells:
+                cell.transform.scale = (pop, pop)
+
+        for jewel in self.faller.jewels:
+            jewel.transform.scale = (pop, pop)
 
     def tick(self) -> None:
         if self.game.game_over:

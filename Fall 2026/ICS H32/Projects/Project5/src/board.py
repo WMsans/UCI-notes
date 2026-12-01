@@ -1,57 +1,54 @@
 from __future__ import annotations
 
-from art import ART_SIZE, Art, empty_cell_pixels, jewel_pixels
+from art import ART_SIZE, dot_pixels, jewel_pixels
 from columns import EMPTY, FALLER, LANDED, MATCHED
+from game_object import GameObject
 from sprite import Sprite
 
 
-class Board(Sprite):
-    """Everything frozen on the field."""
+class Cell(Sprite):
+    """One square of the field: a dot while it is empty, otherwise a jewel."""
+
+    def __init__(self, name: str = 'Cell'):
+        super().__init__(name, dot_pixels())
+
+    def show(self, color: str, state: str) -> None:
+        art = (dot_pixels() if state in (EMPTY, FALLER, LANDED)
+               else jewel_pixels(color, state == MATCHED))
+
+        if art != self.pixels():
+            self.set_art(art)
+
+
+class Board(GameObject):
+    """Everything frozen on the field, one cell sprite per square."""
 
     def __init__(self, game):
         super().__init__('Board')
         self.game = game
-        self._image: Art | None = None
+        self.cells = [[self.add_child(Cell(f'Cell {row},{col}'))
+                       for col in range(game.cols)]
+                      for row in range(game.rows)]
 
-    def pixels(self) -> Art:
-        if self._image is None:
-            self._image = self._draw()
+        for row, cells in enumerate(self.cells):
+            for col, cell in enumerate(cells):
+                cell.transform.position = self.cell_offset(row, col)
 
-        return self._image
-
-    def refresh(self) -> None:
-        self._image = None
-        self.revision += 1
-
-    def _draw(self) -> Art:
-        empty = empty_cell_pixels()
-        rows: list[list] = [[] for _ in range(self.game.rows * ART_SIZE)]
-
-        for row in range(self.game.rows):
-            cells = []
-
-            for col in range(self.game.cols):
-                color, state = self.game.cell(row, col)
-
-                if state in (EMPTY, FALLER, LANDED):
-                    cells.append(empty)
-                else:
-                    cells.append(jewel_pixels(color, state == MATCHED))
-
-            for line in range(ART_SIZE):
-                pixels = rows[row * ART_SIZE + line]
-
-                for cell in cells:
-                    pixels.extend(cell[line])
-
-        return rows
+    def cell_offset(self, row: int, col: int) -> tuple[float, float]:
+        """Where the middle of one cell sits inside the board, in art pixels."""
+        return ((col + 0.5 - self.game.cols / 2) * ART_SIZE,
+                (row + 0.5 - self.game.rows / 2) * ART_SIZE)
 
     def cell_center(self, row: int, col: int) -> tuple[float, float]:
         """The screen position of the middle of one cell."""
         scale = self.transform.scale[0]
         center_x, center_y = self.transform.position
-        left = center_x - self.game.cols * ART_SIZE * scale / 2
-        top = center_y - self.game.rows * ART_SIZE * scale / 2
+        offset_x, offset_y = self.cell_offset(row, col)
 
-        return (left + (col + 0.5) * ART_SIZE * scale,
-                top + (row + 0.5) * ART_SIZE * scale)
+        return center_x + offset_x * scale, center_y + offset_y * scale
+
+    def refresh(self) -> None:
+        """Show the field as it is now."""
+        for row, cells in enumerate(self.cells):
+            for col, cell in enumerate(cells):
+                cell.show(*self.game.cell(row, col))

@@ -221,25 +221,6 @@ JEWEL_COLORS: dict[str, Color] = {
     'Z': ROSE,
 }
 
-EMPTY_CELL = (
-    '................',
-    '................',
-    '................',
-    '................',
-    '................',
-    '................',
-    '................',
-    '.......e........',
-    '................',
-    '................',
-    '................',
-    '................',
-    '................',
-    '................',
-    '................',
-    '................',
-)
-
 EMPTY_COLOR: Color = PERIWINKLE
 
 
@@ -293,8 +274,6 @@ def jewel_pixels(letter: str, flashed: bool = False, outlined: bool = False):
 
 
 @lru_cache(maxsize=None)
-def empty_cell_pixels():
-    """2-D pixel art for one empty cell"""
-    return tuple(tuple(EMPTY_COLOR if pixel == 'e' else None
-                       for pixel in row)
-                 for row in EMPTY_CELL)
+def dot_pixels():
+    """2-D pixel art for the dot that marks an empty cell"""
+    return ((EMPTY_COLOR,),)

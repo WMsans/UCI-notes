@@ -13,7 +13,7 @@ SECONDS_PER_TICK = 1.0
 
 
 class ColumnsApp:
-    """The window, the scene, and the loop that keeps them running."""
+    """The core loop"""
 
     def __init__(self):
         pygame.init()
@@ -58,8 +58,7 @@ class ColumnsApp:
             if event.type == pygame.QUIT:
                 self.running = False
             elif event.type == pygame.VIDEORESIZE:
-                self.screen = pygame.display.set_mode((event.w, event.h),
-                                                      pygame.RESIZABLE)
+                self.screen = pygame.display.set_mode((event.w, event.h), pygame.RESIZABLE)
                 self.scene.resize(event.w, event.h)
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_LEFT:

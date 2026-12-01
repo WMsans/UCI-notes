@@ -15,3 +15,4 @@ class HudText:
     color: Color = WHITE
     align: str = 'center'
     visible: bool = True
+    scale: float = 1.0

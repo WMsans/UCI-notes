@@ -3,6 +3,7 @@ from __future__ import annotations
 from art import BLACK, BLUSH, PERIWINKLE, ROSE, WHITE, Color
 from game_object import GameObject
 from hud_text import HudText
+from tween import Tween, scale_burst
 
 
 PANEL_DITHER = 3    # pixels in 16 that show the panel's speckle colour
@@ -21,12 +22,17 @@ class Hud(GameObject):
             'keys2': HudText('space  rotate', size=16, color=PERIWINKLE),
         }
         self.panel: tuple[int, int, int, int] | None = None
+        self.scale = 1.0
         self.panel_color: Color = BLACK
         self.panel_speckle: Color = PERIWINKLE
         self.panel_dither = PANEL_DITHER
+        self.tween = Tween(scale_burst(self.set_scale))
 
     def __getitem__(self, name: str) -> HudText:
         return self.elements[name]
+
+    def update(self, seconds: float) -> None:
+        self.tween.update(seconds)
 
     def set_text(self, name: str, text: str) -> None:
         self.elements[name].text = text
@@ -36,6 +42,13 @@ class Hud(GameObject):
 
     def set_position(self, name: str, position: tuple[float, float]) -> None:
         self.elements[name].position = position
+
+    def set_scale(self, scale: float) -> None:
+        """Grow the panel and every line of text about its own centre."""
+        self.scale = scale
+
+        for element in self.elements.values():
+            element.scale = scale
 
     def layout(self, width: int, height: int, field_width: float) -> None:
         """Put the panel on the right of the field and spread the text over it."""

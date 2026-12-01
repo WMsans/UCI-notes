@@ -28,6 +28,15 @@ def _dither_surface(size: tuple[int, int], back: Color, speckle: Color,
     return panel
 
 
+def _scaled(image: pygame.Surface, scale: float) -> pygame.Surface:
+    """`image` grown by `scale`, or the same image when there is nothing to grow."""
+    if scale == 1.0:
+        return image
+
+    return pygame.transform.scale(image, (max(1, round(image.get_width() * scale)),
+                                          max(1, round(image.get_height() * scale))))
+
+
 class HudRenderer(Renderer):
     """Draws a HUD's dithered panel and its lines of text."""
 
@@ -69,7 +78,10 @@ class HudRenderer(Renderer):
         panel = self.panel_image()
 
         if panel is not None:
-            surface.blit(panel, hud.panel[:2])
+            left, top, width, height = hud.panel
+            panel = _scaled(panel, hud.scale)
+            surface.blit(panel, (left, top) if hud.scale == 1.0 else panel.get_rect(
+                center=(left + width / 2, top + height / 2)))
 
         for element in hud.elements.values():
             if not element.visible or not element.text:
@@ -77,6 +89,7 @@ class HudRenderer(Renderer):
 
             # No antialiasing: the text may only ever use palette colours.
             image = self.font(element.size).render(element.text, False, element.color)
+            image = _scaled(image, element.scale)
             rect = image.get_rect()
 
             if element.align == 'left':
