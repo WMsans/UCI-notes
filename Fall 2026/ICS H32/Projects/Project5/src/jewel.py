@@ -5,7 +5,7 @@ from sprite import Sprite
 
 
 class Jewel(Sprite):
-    """One jewel, drawn in a colour and optionally lit up as a visual cue."""
+    """One jewel as a part in falling parts."""
 
     def __init__(self, name: str = 'Jewel'):
         super().__init__(name)
