@@ -52,18 +52,17 @@ def scale_burst(set_scale: Callable[[float], None], period: float = BURST_PERIOD
     _start(set_scale, _burst(set_scale, period, amount, settle))
 
 
-def _start(key: object, tween: Generator[None, float, None]) -> None:
-    """Play `tween` under `key`, replacing and closing whatever played there before."""
-    _stop(key)
-    next(tween)
-    _playing[key] = tween
-
-
-def _stop(key: object) -> None:
+def stop(key: object) -> None:
     tween = _playing.pop(key, None)
 
     if tween is not None:
         tween.close()
+
+
+def _start(key: object, tween: Generator[None, float, None]) -> None:
+    stop(key)
+    next(tween)
+    _playing[key] = tween
 
 
 def _slide(transform, target: tuple[float, float],

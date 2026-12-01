@@ -113,7 +113,9 @@ class GameScene(Scene):
         try:
             self.game.rotate()
         except ColumnsError:
-            pass
+            return
+
+        self.faller.rotate()
 
     def resize(self, width: int, height: int) -> None:
         panel_width = max(PANEL_WIDTH[0], min(PANEL_WIDTH[1], round(width * 0.26)))

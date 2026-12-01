@@ -5,7 +5,7 @@ from board import Board
 from columns import FALLER, LANDED
 from game_object import GameObject
 from jewel import Jewel
-from tween import is_sliding, slide_to
+from tween import is_sliding, slide_to, stop
 
 
 FLASH_PERIOD = 0.1      # seconds lit, then dark, while the faller sits landed
@@ -37,13 +37,27 @@ class Faller(GameObject):
         self._slot: tuple[int, int] | None = None
         self._enter = True
 
-        for jewel in self.jewels:
+        for index, jewel in enumerate(self.jewels):
             jewel.set_active(False)
+            jewel.transform.position = self._jewel_slot(index)
 
     def enter(self) -> None:
         """Drop the next faller in from above the field instead of planting it."""
         self._enter = True
         self._slot = None       # a fresh faller owns no slot yet, so it always slides in
+
+        for index, jewel in enumerate(self.jewels):
+            stop(jewel.transform)
+            jewel.transform.position = self._jewel_slot(index)
+
+    def rotate(self) -> None:
+        self.jewels = [self.jewels[1], self.jewels[2], self.jewels[0]]
+
+        for index, jewel in enumerate(self.jewels):
+            slide_to(jewel.transform, self._jewel_slot(index))
+
+    def _jewel_slot(self, index: int) -> tuple[float, float]:
+        return 0.0, (1 - index) * ART_SIZE
 
     def update(self, seconds: float) -> None:
         cells = faller_cells(self.game)
@@ -68,7 +82,6 @@ class Faller(GameObject):
             jewel = self.jewels[index]
             shown.add(index)
             jewel.show(color, state == LANDED and lit, outlined=True)
-            jewel.transform.position = (0.0, (row - bottom_row + 1) * ART_SIZE)
 
         for index, jewel in enumerate(self.jewels):
             jewel.set_active(index in shown)
