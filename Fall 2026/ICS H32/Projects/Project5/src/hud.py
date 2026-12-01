@@ -1,4 +1,4 @@
-from art import BLACK, BLUSH, PERIWINKLE, ROSE, WHITE, Color
+from art import BLACK, BLUSH, LILAC, PERIWINKLE, ROSE, WHITE, Color
 from game_object import GameObject
 from hud_text import HudText
 from tween import scale_burst
@@ -15,6 +15,9 @@ class Hud(GameObject):
         self.elements: dict[str, HudText] = {
             'title': HudText('COLUMNS', size=22, color=ROSE),
             'score': HudText('SCORE 0', size=20, color=WHITE),
+            'jewels': HudText('JEWELS 0', size=16, color=LILAC),
+            'chain': HudText('', size=16, color=BLUSH, visible=False),
+            'next': HudText('NEXT', size=18, color=ROSE),
             'status': HudText('GAME OVER', size=32, color=BLUSH, visible=False),
             'keys1': HudText('left / right  move', size=16, color=PERIWINKLE),
             'keys2': HudText('space  rotate', size=16, color=PERIWINKLE),
@@ -53,7 +56,10 @@ class Hud(GameObject):
 
         self.panel = (round(field_width), 0, round(panel_width), round(height))
         self.set_position('title', (panel_center, 34))
-        self.set_position('score', (panel_center, 72))
+        self.set_position('score', (panel_center, 74))
+        self.set_position('jewels', (panel_center, 102))
+        self.set_position('chain', (panel_center, 128))
+        self.set_position('next', (panel_center, 174))
         self.set_position('keys1', (field_center, height - 42))
         self.set_position('keys2', (field_center, height - 18))
         self.set_position('status', (field_center, height / 2 - 90))

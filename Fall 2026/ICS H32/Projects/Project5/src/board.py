@@ -1,4 +1,4 @@
-from art import ART_SIZE, dot_pixels, jewel_pixels
+from art import ART_SIZE, dot_pixels, jewel_image_path
 from columns import EMPTY, FALLER, LANDED, MATCHED
 from game_object import GameObject
 from sprite import Sprite
@@ -11,11 +11,15 @@ class Cell(Sprite):
         super().__init__(name, dot_pixels())
 
     def show(self, color: str, state: str) -> None:
-        art = (dot_pixels() if state in (EMPTY, FALLER, LANDED)
-               else jewel_pixels(color, state == MATCHED))
+        if state in (EMPTY, FALLER, LANDED):
+            if self.image_path is not None or self.pixels() != dot_pixels():
+                self.set_art(dot_pixels())
+            return
 
-        if art != self.pixels():
-            self.set_art(art)
+        path = jewel_image_path(color, state == MATCHED)
+
+        if self.image_path != path or self.outlined:
+            self.set_image(path)
 
 
 class Board(GameObject):

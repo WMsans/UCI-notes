@@ -6,8 +6,10 @@ from columns import COLORS, EMPTY, FROZEN, MATCHED, ColumnsError, ColumnsGame
 from faller import Faller, faller_cells
 from hud import Hud
 from hud_renderer import HudRenderer
+from next_faller import NextFaller
 from render_pipeline import RenderPipeline
 from scene import Scene
+from score import Score
 from sprite_renderer import SpriteRenderer
 from tween import scale_burst
 
@@ -29,17 +31,24 @@ class GameScene(Scene):
         self.game = ColumnsGame(ROWS, COLUMNS)
         self.board = Board(self.game)
         self.faller = Faller(self.game, self.board)
+        self.next_faller = NextFaller()
         self.hud = Hud()
-        self.score = 0
+        self.score = Score(self.hud)
         self.random = random.Random()
+        self.next_colors: list[str] = self._random_colors()
         scale_burst(self.set_pop)
 
     def build(self) -> None:
         self.spawn(self.board)
         self.spawn(self.faller)
+        self.spawn(self.next_faller)
         self.spawn(self.hud)
+        self.spawn(self.score)
 
         for jewel in self.faller.jewels:
+            self.pipeline.add(SpriteRenderer(jewel))
+
+        for jewel in self.next_faller.jewels:
             self.pipeline.add(SpriteRenderer(jewel))
 
         self.pipeline.add(HudRenderer(self.hud))
@@ -54,11 +63,15 @@ class GameScene(Scene):
         if self.game.game_over:
             return
 
+        colors = list(self.next_colors)
+
         try:
-            self.game.create_faller(self._random_column(), self._random_colors())
+            self.game.create_faller(self._random_column(), colors)
         except ColumnsError:
             return
 
+        self.next_colors = self._random_colors()
+        self.next_faller.show(self.next_colors)
         self.faller.enter()
         self.board.refresh()
 
@@ -74,6 +87,9 @@ class GameScene(Scene):
         for jewel in self.faller.jewels:
             jewel.transform.scale = (pop, pop)
 
+        for jewel in self.next_faller.jewels:
+            jewel.transform.scale = (pop, pop)
+
     def tick(self) -> None:
         if self.game.game_over:
             return
@@ -83,10 +99,11 @@ class GameScene(Scene):
         removed = jewels_before - self._jewel_count()
 
         if removed > 0:
-            self.score += removed
-            self.hud.set_text('score', f'SCORE {self.score}')
+            self.score.record_clear(removed)
+        elif not self._has_matched():
+            self.score.reset_chain()
 
-        if not faller_cells(self.game):
+        if not faller_cells(self.game) and not self._has_matched():
             self.create_faller()
 
         self.board.refresh()
@@ -130,6 +147,19 @@ class GameScene(Scene):
 
         self.hud.layout(width, height, field_width)
 
+        next_label_y = self.hud['next'].position[1]
+        available_preview_height = max(height - (next_label_y + 28) - PADDING, ART_SIZE)
+        preview_scale = min(
+            scale,
+            max(panel_width - 2 * PADDING, ART_SIZE) / (ART_SIZE * 1.5),
+            available_preview_height / (ART_SIZE * 3),
+        )
+        preview_scale = max(preview_scale, 0.5)
+        preview_center_x = field_width + panel_width / 2
+        preview_center_y = next_label_y + 24 + (ART_SIZE * 1.5) * preview_scale
+        self.next_faller.transform.position = (preview_center_x, preview_center_y)
+        self.next_faller.transform.scale = (preview_scale, preview_scale)
+
     def _random_column(self) -> int:
         open_columns = [col for col in range(self.game.cols)
                         if not self._column_full(col)]
@@ -147,3 +177,8 @@ class GameScene(Scene):
         return sum(1 for row in range(self.game.rows)
                    for col in range(self.game.cols)
                    if self.game.cell(row, col)[1] in (FROZEN, MATCHED))
+
+    def _has_matched(self) -> bool:
+        return any(self.game.cell(row, col)[1] == MATCHED
+                   for row in range(self.game.rows)
+                   for col in range(self.game.cols))
