@@ -21,6 +21,7 @@ class Scene:
 
     def add_renderer(self, renderer: Renderer) -> Renderer:
         self.renderers.append(renderer)
+        self.renderers.sort(key=lambda added: added.layer)     # stable, so layer 0 keeps its order
         return renderer
 
     def build(self) -> None:

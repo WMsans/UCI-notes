@@ -8,7 +8,7 @@ class Jewel(Sprite):
     """One jewel as a part in falling parts."""
 
     def __init__(self, name: str = 'Jewel'):
-        super().__init__(name)
+        super().__init__(name, layer=1)     # over the board's dots
         self.color: str | None = None
         self.flashed = False
         self.outlined = False

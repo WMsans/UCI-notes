@@ -11,5 +11,9 @@ class Renderer:
     def __init__(self, target: GameObject):
         self.target = target
 
+    @property
+    def layer(self) -> int:
+        return self.target.layer
+
     def render(self, surface: pygame.Surface) -> None:
         raise NotImplementedError

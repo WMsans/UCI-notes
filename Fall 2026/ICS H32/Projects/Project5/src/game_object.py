@@ -6,8 +6,9 @@ from transform import Transform
 class GameObject:
     """Something in a scene, with a transform and lifecycle hooks to override."""
 
-    def __init__(self, name: str = 'GameObject'):
+    def __init__(self, name: str = 'GameObject', layer: int = 0):
         self.name = name
+        self.layer = layer       # renderers are drawn from the lowest layer up
         self.transform = Transform()
         self.transform.owner = self
         self.active = True

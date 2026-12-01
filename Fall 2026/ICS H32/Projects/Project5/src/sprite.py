@@ -7,8 +7,8 @@ from game_object import GameObject
 class Sprite(GameObject):
     """A game object drawn from a grid of pixels"""
 
-    def __init__(self, name: str = 'Sprite', art: Art | None = None):
-        super().__init__(name)
+    def __init__(self, name: str = 'Sprite', art: Art | None = None, layer: int = 0):
+        super().__init__(name, layer)
         self._art: Art = art if art is not None else []
         self.revision = 0
 
