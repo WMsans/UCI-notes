@@ -29,6 +29,7 @@ Bilibili 专栏：<https://www.bilibili.com/opus/1040128319038685186>
 | 谁在玩独立游戏 | <https://www.youtube.com/watch?v=wnKI3BsSmUE> |
 | 从剧本转向游戏叙事 | <https://www.youtube.com/watch?v=Xpfm_xtKZdc> |
 | 如何让玩家的选择显得重要 | <https://www.youtube.com/watch?v=KU3FlTpxSyk> |
+| 制作微缩开放世界：《A Short Hike》复盘 | <https://www.youtube.com/watch?v=ZW8gWgpptI8> |
 
 ## 文中引用的其他资料
 

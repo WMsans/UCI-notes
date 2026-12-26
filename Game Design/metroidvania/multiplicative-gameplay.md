@@ -55,6 +55,8 @@
 ![[Pasted image 20261122173000.png]]
 > 如果你能看到世界上元素之间的这些联系，周围的风景则会获得新的意义并向你提出问题。
 > 它也应该激励你去实验和尝试各种新奇的想法，并**总是回应**。
+> If you can perceive these connections between the elements of the world, the scnery around you takes on new meaning and begins to pose questions to you.
+It should also inspire you to experiment and explore all sorts of ideas
 > 
 > 换句话说，知识锁在玩家意识到它是锁时就解开了。*人猿仰望星空就像发现宝石，人类的历史不过是将宝石拾起罢了*。
 
